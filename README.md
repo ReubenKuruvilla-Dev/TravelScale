@@ -27,7 +27,7 @@ TravelScale/
 
 - Python 3.11+ (Conda or `venv`)
 - A running PostgreSQL database (for `langgraph-checkpoint-postgres`)
-- API keys for Groq, Tavily, and AviationStack (plus optional LangSmith tracing)
+- API keys for OpenAI, Tavily, and AviationStack (plus optional LangSmith tracing)
 
 ## Setup & Installation
 

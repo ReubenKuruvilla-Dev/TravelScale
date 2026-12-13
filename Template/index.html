@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripMate AI · Your travel planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✈</span>
+        <div>
+          <strong>TripMate</strong>
+          <small>AI travel planner</small>
+        </div>
+      </div>
+
+      <button id="new-trip" class="btn-ghost" type="button">
+        <span aria-hidden="true">＋</span> New trip
+      </button>
+
+      <nav aria-label="Trip ideas">
+        <p class="nav-label">Trip ideas</p>
+        <button class="idea" data-prompt="7-day trip from Dhaka to Tokyo in April, mid-range budget, love food and culture">🗾 Tokyo in spring</button>
+        <button class="idea" data-prompt="5-day romantic trip from London to Paris in June with boutique hotels">🗼 Paris getaway</button>
+        <button class="idea" data-prompt="4-day budget trip from Singapore to Bali, beaches and hiking">🌴 Bali on a budget</button>
+        <button class="idea" data-prompt="6-day family trip from Delhi to Dubai in December with kids">🏙 Dubai with family</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p>Multi-agent planner</p>
+        <ul>
+          <li><span class="dot"></span>Flight agent</li>
+          <li><span class="dot"></span>Hotel agent</li>
+          <li><span class="dot"></span>Itinerary agent</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="scroll" id="scroll">
+        <section id="welcome" class="welcome">
+          <p class="eyebrow">Plan smarter, travel better</p>
+          <h1>Where would you like<br>to go next?</h1>
+          <p class="lede">Describe your trip in plain words. TripMate checks live flights, finds hotels, and builds a day-by-day itinerary with a budget.</p>
+          <div class="features">
+            <div class="feature"><span>🛫</span><strong>Live flights</strong><small>Real routes and schedules</small></div>
+            <div class="feature"><span>🏨</span><strong>Hotel picks</strong><small>Curated from the web</small></div>
+            <div class="feature"><span>🗓</span><strong>Day-by-day plan</strong><small>With an estimated budget</small></div>
+          </div>
+        </section>
+
+        <section id="chat" aria-live="polite"></section>
+      </div>
+
+      <form id="trip-form" class="composer">
+        <label for="message" class="sr-only">Describe your trip</label>
+        <textarea id="message" rows="1" required
+          placeholder="e.g. 5-day trip from Dhaka to Tokyo in March, mid-range budget"></textarea>
+        <button type="submit" id="send" aria-label="Plan trip">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+        </button>
+      </form>
+      <p class="hint">Enter to send · Shift + Enter for a new line · Flight prices may not be available from the live API.</p>
+    </main>
+  </div>
+
+  <template id="result-tpl">
+    <div class="details">
+      <div role="tablist">
+        <button role="tab" data-tab="flight_results" aria-selected="true">Flights</button>
+        <button role="tab" data-tab="hotel_results" aria-selected="false">Hotels</button>
+        <button role="tab" data-tab="itinerary" aria-selected="false">Itinerary</button>
+      </div>
+      <pre class="tab-body"></pre>
+    </div>
+  </template>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
